@@ -19,9 +19,13 @@ def get_bike(brand):
     else:
         return jsonify({"error": "Bike not found"}), 404
 
+@app.route("/bikes")
+def all_bikes():
+    return jsonify(bikes), 200
+
 @app.route("/health")
 def health():
     return jsonify({"status": "API running"}), 200
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
